@@ -238,6 +238,35 @@
 			border-color: #bbb;
 			color: #333;
 		}
+		
+		#back-to-form-btn {
+			display: none;
+			position: fixed;
+			top: 10px;
+			max-width: 250px;
+			right: 0;
+			z-index: 2001;
+			padding: 12px 20px;
+			background: #007bff;
+			color: white;
+			border: none;
+			border-radius: 25px;
+			font-weight: bold;
+			box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+			cursor: pointer;
+		}
+
+		.form-selecting-mode {
+			opacity: 0 !important;
+			pointer-events: none !important;
+		}
+
+		#mobile-map-btn { display: none; }
+
+		@media (max-width: 480px) {
+			#coords { display: none; }
+			#mobile-map-btn { display: block; }
+		}
     </style>
 </head>
 <body>
@@ -257,6 +286,8 @@
 <div class="toggle-btn" id="openBtn" onclick="toggleForm(true)">
     <span>➕ Додати точку допомоги</span>
 </div>
+
+<button id="back-to-form-btn" onclick="exitMapSelection()">Повернутися до заповнення форми</button>
 
 <input type="text" id="zoom-resetter" style="width: 1px; height: 1px; font-size: 20px; position: absolute; opacity: 0;" />
 
@@ -281,6 +312,7 @@
     <input type="text" id="phone" placeholder="Телефон координатора">
     <textarea id="comment" placeholder="Коментар" rows="2"></textarea>
     <input type="text" id="coords" class="coords-val" placeholder="Клікніть на мапу..." readonly>
+	<button type="button" id="mobile-map-btn" onclick="enterMapSelection()">📍 Клікніть, щоб обрати на мапі</button>
 
     <div id="main-ts"></div>
 
@@ -508,8 +540,8 @@ function resetViewportZoom() {
 			removeTsWidget('main-ts');   // ← заміняє 3 старі рядки
 			if (mainTurnstileId) mainTurnstileId = null;
 
-			forceInitialZoom();
-			resetViewportZoom();
+			//forceInitialZoom();
+			//resetViewportZoom();
 			const resetter = document.getElementById('zoom-resetter');
 			resetter.focus();
 			setTimeout(() => { resetter.blur(); }, 50);
@@ -609,6 +641,12 @@ function resetViewportZoom() {
         if (selectedMarker) map.removeLayer(selectedMarker);
         selectedMarker = L.marker([lat, lng]).addTo(map);
         document.getElementById('coords').value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+		
+		const mobBtn = document.getElementById('mobile-map-btn');
+		mobBtn.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+		mobBtn.style.background = "#e9ecef";
+		mobBtn.style.color = "#333";
+	
         window.pos = { lat, lng };
     });
 
@@ -700,6 +738,22 @@ function resetViewportZoom() {
     }
 
     loadLocations();
+	
+	function enterMapSelection() {
+		const form = document.getElementById('formPanel');
+		const backBtn = document.getElementById('back-to-form-btn');
+		
+		form.classList.add('form-selecting-mode');
+		backBtn.style.display = 'block';
+	}
+
+	function exitMapSelection() {
+		const form = document.getElementById('formPanel');
+		const backBtn = document.getElementById('back-to-form-btn');
+		
+		form.classList.remove('form-selecting-mode');
+		backBtn.style.display = 'none';
+	}
 	</script>
 	</body>
 	</html>
