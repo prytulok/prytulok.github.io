@@ -186,11 +186,16 @@
             overflow: hidden;
         }
 		
-		.leaflet-popup-content div[style*="font-size:0.85rem; margin-top:5px; border-top:1px solid #eee; padding-top:5px;"] {
+		/*.leaflet-popup-content div[style*="font-size:0.85rem; margin-top:5px; border-top:1px solid #eee; padding-top:5px;"] {
 			max-height: 208px;
-			overflow-y: auto;
+			overflow-y: hidden;
    			scrollbar-width: thin;
 		}
+		
+		.leaflet-popup-content div[style*="font-size:0.85rem; margin-top:5px; border-top:1px solid #eee; padding-top:5px;"]:hover {
+			overflow-y: auto;
+			padding-right: 8px;
+		}*/
 		
 		.actuality {
 		    display: flex;
@@ -269,8 +274,17 @@
 		}
 		
 		.leaflet-popup-content {
-			overflow: auto;
+			overflow: hidden;
+			margin: 13px 20px;
 			height: 70vh;
+			scrollbar-gutter: stable;
+			scrollbar-width: thin;
+			transition: all 0.3s ease;
+		}
+		
+		.leaflet-popup-content:hover {
+			overflow-y: auto;
+			padding-right: 8px;
 		}
     </style>
 </head>
