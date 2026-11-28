@@ -29,7 +29,6 @@
     }
     </script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-	<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoaded" async defer></script>
     <style>
         body { margin: 0; font-family: sans-serif; background: #f4f4f9; }
         #map { height: 100vh; width: 100%; z-index: 1; }
@@ -428,8 +427,8 @@ function copyFallback(text, btn, originalText) {
 </script>
 <script>
 const tsWidgets = new Map();
+let isTsScriptLoading = false;
 
-// Коректно прибираємо віджет перед очищенням контейнера
 function removeTsWidget(containerId) {
     const widgetId = tsWidgets.get(containerId);
     if (widgetId !== undefined) {
@@ -443,7 +442,6 @@ function removeTsWidget(containerId) {
     }
 }
 
-// Показуємо кнопку-заглушку (без inline onclick!)
 function renderTurnstileOnClick(containerId, tokenHandlerName) {
     const container = document.getElementById(containerId);
     if (!container || container.dataset.tsRendered === '1') return;
@@ -452,14 +450,14 @@ function renderTurnstileOnClick(containerId, tokenHandlerName) {
     const placeholder = document.createElement('div');
     placeholder.className = 'ts-placeholder';
     placeholder.textContent = '🤖 Пройти перевірку';
-    // навішуємо обробник напряму — надійніше за inline всередині Leaflet-попапа
+    
     placeholder.addEventListener('click', function(ev) {
         ev.preventDefault();
-        ev.stopPropagation();   // ← клік не «втече» в мапу
+        ev.stopPropagation();
         activateTurnstile(containerId);
     });
+    
     container.appendChild(placeholder);
-
     container.dataset.tsRendered = '0';
     container.dataset.handler = tokenHandlerName;
 }
@@ -467,28 +465,56 @@ function renderTurnstileOnClick(containerId, tokenHandlerName) {
 function activateTurnstile(containerId) {
     const container = document.getElementById(containerId);
     if (!container || container.dataset.tsRendered === '1') return;
-    if (typeof turnstile === 'undefined' || typeof turnstile.render !== 'function') {
-        alert("Перевірка безпеки ще завантажується, спробуйте за секунду.");
+
+    if (typeof turnstile === 'undefined') {
+        const placeholder = container.querySelector('.ts-placeholder');
+        if (placeholder) placeholder.textContent = '⏳ Завантаження захисту...';
+
+        if (!isTsScriptLoading) {
+            isTsScriptLoading = true;
+            const script = document.createElement('script');
+            script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+            script.async = true;
+            script.defer = true;
+            
+            script.onload = () => {
+                isTsScriptLoading = false;
+                console.log("Turnstile script loaded successfully");
+                activateTurnstile(containerId); // Пробуємо знову після завантаження
+            };
+            
+            script.onerror = () => {
+                isTsScriptLoading = false;
+                if (placeholder) placeholder.textContent = '❌ Помилка мережі';
+            };
+            
+            document.head.appendChild(script);
+        } else {
+            setTimeout(() => activateTurnstile(containerId), 300);
+        }
         return;
     }
 
-    // якщо в цьому контейнері вже живе віджет — спочатку коректно знімаємо
     removeTsWidget(containerId);
-
     container.dataset.tsRendered = '1';
     container.innerHTML = '';
 
-    const widgetId = turnstile.render(container, {
-        sitekey: SITE_KEY,
-        callback: function(token) {
-            const handler = window[container.dataset.handler];
-            if (typeof handler === 'function') handler(token);
-        }
-    });
-
-    tsWidgets.set(containerId, widgetId);
-
-    if (containerId === 'main-ts') mainTurnstileId = widgetId;
+    try {
+        const widgetId = turnstile.render(container, {
+            sitekey: SITE_KEY,
+            callback: function(token) {
+                const handlerName = container.dataset.handler;
+                if (typeof window[handlerName] === 'function') {
+                    window[handlerName](token);
+                }
+            }
+        });
+        tsWidgets.set(containerId, widgetId);
+        if (containerId === 'main-ts') mainTurnstileId = widgetId;
+    } catch (err) {
+        console.error("Render error:", err);
+        container.dataset.tsRendered = '0';
+    }
 }
 </script>
 <script>
