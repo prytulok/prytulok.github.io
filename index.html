@@ -29,7 +29,7 @@
     }
     </script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+	<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoaded" async defer></script>
     <style>
         body { margin: 0; font-family: sans-serif; background: #f4f4f9; }
         #map { height: 100vh; width: 100%; z-index: 1; }
@@ -230,6 +230,7 @@
 			border: 1px solid #ccc;
 			border-radius: 4px;
 			cursor: pointer;
+			user-select: none;
 			font-size: 0.9rem;
 			color: #666;
 			text-align: center;
@@ -466,7 +467,7 @@ function renderTurnstileOnClick(containerId, tokenHandlerName) {
 function activateTurnstile(containerId) {
     const container = document.getElementById(containerId);
     if (!container || container.dataset.tsRendered === '1') return;
-    if (typeof turnstile === 'undefined') {
+    if (typeof turnstile === 'undefined' || typeof turnstile.render !== 'function') {
         alert("Перевірка безпеки ще завантажується, спробуйте за секунду.");
         return;
     }
@@ -675,7 +676,9 @@ function resetViewportZoom() {
     });
 
 	async function sendData() {
-		const token = turnstile.getResponse(mainTurnstileId); 
+		const token = (typeof turnstile !== 'undefined' && mainTurnstileId !== null) 
+              ? turnstile.getResponse(mainTurnstileId) 
+              : null;
 		if (!window.pos || !token) return alert("Оберіть точку та пройдіть перевірку!");
 
 		const btn = document.getElementById('submitBtn');
