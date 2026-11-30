@@ -686,7 +686,7 @@ function resetViewportZoom() {
 					const reviewInput = document.getElementById(`rev-input-${loc.id}`);
 
 					if (reviewInput && popupContent) {
-						reviewInput.addEventListener('focus', () => {
+						reviewInput.addEventListener('click', () => {
 							setTimeout(() => {
 								const targetScroll = reviewInput.offsetTop - popupContent.offsetTop - 10;
 								
