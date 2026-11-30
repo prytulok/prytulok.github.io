@@ -674,7 +674,7 @@ function resetViewportZoom() {
 						L.DomEvent.on(content, 'MozMousePixelScroll', L.DomEvent.stopPropagation);
 					}
 					const popupContent = marker.getPopup().getElement().querySelector('.leaflet-popup-content');
-					const reviewInput = document.getElementById(`rev-input-${locId}`);
+					const reviewInput = document.getElementById(`rev-input-${loc.id}`);
 
 					if (reviewInput && popupContainer) {
 						reviewInput.addEventListener('focus', () => {
