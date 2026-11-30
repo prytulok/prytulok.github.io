@@ -676,14 +676,16 @@ function resetViewportZoom() {
 					const popupContent = marker.getPopup().getElement().querySelector('.leaflet-popup-content');
 					const reviewInput = document.getElementById(`rev-input-${locId}`);
 
-					if (reviewInput && popupContent) {
+					if (reviewInput && popupContainer) {
 						reviewInput.addEventListener('focus', () => {
 							setTimeout(() => {
-								reviewInput.scrollIntoView({
-									behavior: 'smooth',
-									block: 'center'
+								const targetScroll = reviewInput.offsetTop - popupContainer.offsetTop - 10;
+								
+								popupContainer.scrollTo({
+									top: targetScroll,
+									behavior: 'smooth'
 								});
-							}, 500);
+							}, 1000);
 						});
 					}
 					const tsDiv = document.getElementById(`ts-review-${loc.id}`);
