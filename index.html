@@ -274,9 +274,9 @@
 		}
 		
 		.leaflet-popup-content {
-			overflow: hidden;
+			overflow-y: auto !important; 
 			margin: 13px 20px;
-			height: 70vh;
+			max-height: 70vh;
 			scrollbar-gutter: stable;
 			scrollbar-width: none;
 			transition: all 0.3s ease;
@@ -286,6 +286,10 @@
 			overflow-y: auto;
 			padding-right: 12px;
 			scrollbar-width: thin;
+		}
+		
+		.leaflet-popup-content-wrapper {
+			touch-action: pan-y;
 		}
 		
 		div[id^="ts-review-"] {
@@ -663,7 +667,11 @@ function resetViewportZoom() {
                 marker.on('popupopen', async () => {
 					const container = document.getElementById(`rev-list-${loc.id}`);
 					const content = marker.getPopup().getElement(); // DOM попапа
-					L.DomEvent.disableClickPropagation(content);
+					//L.DomEvent.disableClickPropagation(content);
+					if (content) {
+						L.DomEvent.on(content, 'mousewheel', L.DomEvent.stopPropagation);
+						L.DomEvent.on(content, 'MozMousePixelScroll', L.DomEvent.stopPropagation);
+					}
 					const tsDiv = document.getElementById(`ts-review-${loc.id}`);
 					if (tsDiv) L.DomEvent.disableClickPropagation(tsDiv);
 					removeTsWidget(`ts-review-${loc.id}`);
