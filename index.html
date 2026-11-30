@@ -293,6 +293,15 @@
 			touch-action: pan-y;
 		}
 		
+		@media (max-width: 768px) {
+			.leaflet-popup-content-wrapper {
+				overflow: visible !important;
+			}
+			.leaflet-popup-content {
+				-webkit-overflow-scrolling: touch;
+			}
+		}
+		
 		div[id^="ts-review-"] {
 			min-height: initial !important;
 		}
@@ -679,15 +688,23 @@ function resetViewportZoom() {
 					if (reviewInput && popupContent) {
 						reviewInput.addEventListener('focus', () => {
 							setTimeout(() => {
-								const targetScroll = reviewInput.offsetTop - popupContainer.offsetTop - 10;
+								const targetScroll = reviewInput.offsetTop - popupContent.offsetTop - 10;
 								
-								popupContainer.scrollTo({
+								popupContent.scrollTo({
 									top: targetScroll,
 									behavior: 'smooth'
 								});
 							}, 1000);
 						});
 					}
+					
+					if (content) {
+						L.DomEvent.disableScrollPropagation(content);
+						L.DomEvent.on(content, 'touchstart mousedown', (ev) => {
+							ev.stopPropagation();
+						});
+					}
+	
 					const tsDiv = document.getElementById(`ts-review-${loc.id}`);
 					if (tsDiv) L.DomEvent.disableClickPropagation(tsDiv);
 					removeTsWidget(`ts-review-${loc.id}`);
