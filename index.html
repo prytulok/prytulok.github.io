@@ -279,6 +279,7 @@
 			max-height: 70vh;
 			scrollbar-gutter: stable;
 			scrollbar-width: none;
+			scroll-behavior: smooth;
 			transition: all 0.3s ease;
 		}
 		
@@ -671,6 +672,19 @@ function resetViewportZoom() {
 					if (content) {
 						L.DomEvent.on(content, 'mousewheel', L.DomEvent.stopPropagation);
 						L.DomEvent.on(content, 'MozMousePixelScroll', L.DomEvent.stopPropagation);
+					}
+					const popupContent = marker.getPopup().getElement().querySelector('.leaflet-popup-content');
+					const reviewInput = document.getElementById(`rev-input-${locId}`);
+
+					if (reviewInput && popupContent) {
+						reviewInput.addEventListener('focus', () => {
+							setTimeout(() => {
+								reviewInput.scrollIntoView({
+									behavior: 'smooth',
+									block: 'center'
+								});
+							}, 500);
+						});
 					}
 					const tsDiv = document.getElementById(`ts-review-${loc.id}`);
 					if (tsDiv) L.DomEvent.disableClickPropagation(tsDiv);
