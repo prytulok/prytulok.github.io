@@ -676,7 +676,7 @@ function resetViewportZoom() {
 					const popupContent = marker.getPopup().getElement().querySelector('.leaflet-popup-content');
 					const reviewInput = document.getElementById(`rev-input-${loc.id}`);
 
-					if (reviewInput && popupContainer) {
+					if (reviewInput && popupContent) {
 						reviewInput.addEventListener('focus', () => {
 							setTimeout(() => {
 								const targetScroll = reviewInput.offsetTop - popupContainer.offsetTop - 10;
