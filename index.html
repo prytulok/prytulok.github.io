@@ -355,6 +355,8 @@
     box-shadow: none !important;
     opacity: 1 !important; /* На випадок, якщо десь є opacity */
     pointer-events: none;
+	    display: flex !important;
+    flex-direction: column-reverse !important; 
   }
 
   /* Підсилюємо селектор через .shifted-popup, щоб білий фон гарантовано перебив усі інші правила */
@@ -367,6 +369,7 @@
     pointer-events: auto;
     margin: 0 !important;
     padding: 13px 20px;
+	box-sizing: border-box !important; 
   }
 
   .shifted-popup .popup-spacer {
@@ -374,6 +377,10 @@
     background: transparent !important;
     pointer-events: none;
   }
+  	
+	.shifted-popup .leaflet-popup-close-button {
+	    top: 340px !important;
+	}
 }
     </style>
 </head>
