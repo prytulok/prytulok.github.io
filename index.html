@@ -318,70 +318,6 @@
 			transform: translate(-20px, 20px);
 			z-index: 1001; 
 		}
-		
-		.popup-spacer {
-			display: none;
-			height: 700px;
-			width: 100%;
-			pointer-events: none;
-			overflow: hidden;
-			background: transparent;
-		}
-		
-		@media (max-width: 768px) {
-  .leaflet-popup-content-wrapper {
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  .leaflet-popup-content {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 3px 14px rgba(0,0,0,0.4);
-    margin: 0 !important;
-    padding: 13px 20px;
-  }
-
-  .popup-spacer {
-	display: block;
-  }
-}
-
-@media (max-width: 768px) {
-  /* Робимо прозорим ТІЛЬКИ фон обгортки, не чіпаючи opacity */
-  .shifted-popup .leaflet-popup-content-wrapper {
-    background: transparent !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
-    opacity: 1 !important; /* На випадок, якщо десь є opacity */
-    pointer-events: none;
-	    display: flex !important;
-    flex-direction: column-reverse !important; 
-  }
-
-  /* Підсилюємо селектор через .shifted-popup, щоб білий фон гарантовано перебив усі інші правила */
-  .shifted-popup .leaflet-popup-content {
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    opacity: 1 !important;
-    border-radius: 12px;
-    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4) !important;
-    pointer-events: auto;
-    margin: 0 !important;
-    padding: 13px 20px;
-	box-sizing: border-box !important; 
-  }
-
-  .shifted-popup .popup-spacer {
-    height: 350px;
-    background: transparent !important;
-    pointer-events: none;
-  }
-  	
-	.shifted-popup .leaflet-popup-close-button {
-	    top: 340px !important;
-	}
-}
     </style>
 </head>
 <body>
@@ -756,12 +692,6 @@ function resetViewportZoom() {
                 marker.on('popupopen', async () => {
 					const container = document.getElementById(`rev-list-${loc.id}`);
 					const content = marker.getPopup().getElement(); // DOM попапа
-					const wrapper = content.querySelector('.leaflet-popup-content-wrapper');
-					if (wrapper && !wrapper.querySelector('.popup-spacer')) {
-						const spacer = document.createElement('div');
-						spacer.className = 'popup-spacer';
-						wrapper.appendChild(spacer);
-					}
 					//L.DomEvent.disableClickPropagation(content);
 					if (content) {
 						L.DomEvent.on(content, 'mousewheel', L.DomEvent.stopPropagation);
