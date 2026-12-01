@@ -346,6 +346,35 @@
 	display: block;
   }
 }
+
+@media (max-width: 768px) {
+  /* Робимо прозорим ТІЛЬКИ фон обгортки, не чіпаючи opacity */
+  .shifted-popup .leaflet-popup-content-wrapper {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    opacity: 1 !important; /* На випадок, якщо десь є opacity */
+    pointer-events: none;
+  }
+
+  /* Підсилюємо селектор через .shifted-popup, щоб білий фон гарантовано перебив усі інші правила */
+  .shifted-popup .leaflet-popup-content {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    opacity: 1 !important;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4) !important;
+    pointer-events: auto;
+    margin: 0 !important;
+    padding: 13px 20px;
+  }
+
+  .shifted-popup .popup-spacer {
+    height: 350px;
+    background: transparent !important;
+    pointer-events: none;
+  }
+}
     </style>
 </head>
 <body>
