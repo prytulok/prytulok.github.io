@@ -321,8 +321,14 @@
 		}
 		
 		.popup-spacer {
-			display: block;
-			height: 700px;
+			display: none;
+		}
+
+		@media (max-width: 768px) {		
+			.popup-spacer {
+				display: block;
+				height: 700px;
+			}
 		}
     </style>
 </head>
