@@ -338,9 +338,6 @@
 		}
 
 		.copyleft { font-weight: bold; color: #333; }
-		.emergency-text { color: #d9534f; font-weight: bold; }
-
-		.copyleft { font-weight: bold; color: #333; }
 		.emergency-text { color: #d9534f; font-weight: bold; white-space: nowrap; }
 
 		.leaflet-bottom, .share-btn {
@@ -361,7 +358,6 @@
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			margin-left: 4px;
 		}
 
 		.map-info-overlay {
@@ -387,6 +383,11 @@
 			line-height: 1.4;
 		}
 
+		.emergency-group {
+			display: inline-flex;
+			white-space: nowrap;
+			gap: 4px;
+		}
 		.emergency-call b {
 			font-size: 1.2rem;
 			display: block;
@@ -488,8 +489,11 @@
 				line-height: 1;
 			}
 			.emergency-group {
-				display: inline-flex;
 				align-items: center;
+				flex-direction: row;
+			}
+			.emergency-separator {
+				display: none;
 			}
 			.leaflet-bottom.leaflet-right { 
 				bottom: 38px !important; 
@@ -514,8 +518,9 @@
     </nav>
 </header>
 <div class="map-info-overlay" onclick="openDisclaimer()">
-    <span class="copyleft">🄯 2026 Промінь Надії | </span>
+    <span class="copyleft">🄯 2026 Промінь Надії</span>
 	<span class="emergency-group">
+		<span class="emergency-separator">|</span>
 		<span class="emergency-text">Екстрена допомога: 103, 102</span>
 		<span class="info-icon">ⓘ</span>
 	</span>
